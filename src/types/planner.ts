@@ -19,6 +19,7 @@ export type PlannerView =
   | 'year'
   | 'goals'
   | 'habits'
+  | 'templates'
   | 'memories'
   | 'settings';
 
