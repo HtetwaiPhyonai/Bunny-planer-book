@@ -1,0 +1,2731 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #FFFFFF;
+  --color-canvas: #FAF5F7;
+  --color-linen: #F2EAEF;
+  --color-hairline: #E5DAE2;
+  --color-ink: #2D2430;
+  --color-ink-muted: #5E564E;
+  --color-berry: #C94C74;
+  --color-berry-dark: #A9395E;
+  --color-berry-soft: #FAEBF0;
+  --color-sage: #3E7B61;
+  --color-sage-soft: #EBF3EF;
+  --color-honey: #B36A22;
+  --color-honey-soft: #FBF1E6;
+  --color-sky: #466AA8;
+  --color-sky-soft: #EDF2FA;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    scroll-behavior: smooth;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: var(--color-berry);
+  }
+}
+
+/* Custom dot-grid & gentle ruled stationery surfaces */
+.paper-dotgrid {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(165, 134, 152, 0.28) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.paper-ruled {
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(218, 204, 214, 0.55) 31px,
+    rgba(218, 204, 214, 0.55) 32px
+  );
+  background-position: 0 4px;
+}
+
+.book-gutter {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(130, 102, 120, 0.06) 36%,
+    rgba(88, 63, 79, 0.14) 50%,
+    rgba(130, 102, 120, 0.06) 64%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.book-shadow {
+  box-shadow:
+    0 24px 60px -22px rgba(74, 46, 62, 0.18),
+    0 8px 20px -10px rgba(74, 46, 62, 0.1),
+    0 0 0 1px rgba(218, 204, 214, 0.9);
+}
+
+.book-shadow-reader {
+  box-shadow:
+    -6px 0 0 -1px #f8f2f5,
+    -7px 0 0 0 rgba(216, 200, 211, 0.85),
+    6px 0 0 -1px #f8f2f5,
+    7px 0 0 0 rgba(216, 200, 211, 0.85),
+    0 28px 66px -22px rgba(64, 38, 54, 0.22),
+    0 10px 24px -12px rgba(64, 38, 54, 0.12),
+    0 0 0 1px rgba(212, 196, 208, 0.92);
+}
+
+.book-gutter-reader {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(116, 86, 106, 0.05) 26%,
+    rgba(92, 62, 82, 0.14) 44%,
+    rgba(66, 42, 58, 0.24) 50%,
+    rgba(92, 62, 82, 0.14) 56%,
+    rgba(116, 86, 106, 0.05) 74%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Hide OS cursor only when custom liquid cursor is active on fine-pointer desktops */
+@media (hover: hover) and (pointer: fine) {
+  [data-liquid-active="true"],
+  [data-liquid-active="true"] * {
+    cursor: none !important;
+  }
+
+  [data-liquid-active="true"] input[type="text"],
+  [data-liquid-active="true"] input[type="email"],
+  [data-liquid-active="true"] input[type="password"],
+  [data-liquid-active="true"] input[type="search"],
+  [data-liquid-active="true"] input[type="date"],
+  [data-liquid-active="true"] input[type="tel"],
+  [data-liquid-active="true"] textarea {
+    cursor: text !important;
+  }
+
+  [data-liquid-active="true"] [data-book-hand="grab"],
+  [data-liquid-active="true"] [data-book-hand="grab"] * {
+    cursor: grab !important;
+  }
+
+  [data-liquid-active="true"] [data-book-hand="grabbing"],
+  [data-liquid-active="true"] [data-book-hand="grabbing"] * {
+    cursor: grabbing !important;
+  }
+}
+
+.book-shadow-3d {
+  box-shadow:
+    inset 0 0 0 1px rgba(212, 196, 208, 0.85),
+    0 10px 26px -14px rgba(56, 32, 46, 0.22);
+}
+
+.diary-cloth-texture {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(45, 24, 38, 0.04) 0px,
+      rgba(45, 24, 38, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+.diary-desk-mat {
+  position: relative;
+  background-color: #7c5844;
+  background-image:
+    radial-gradient(ellipse at 22% 14%, rgba(255, 232, 206, 0.22) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 84%, rgba(28, 14, 10, 0.34) 0%, transparent 56%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E"),
+    linear-gradient(155deg, rgba(162, 118, 92, 0.45) 0%, rgba(102, 68, 50, 0.45) 55%, rgba(72, 46, 34, 0.65) 100%);
+  border: 1px solid #593b2c !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 210, 0.32),
+    inset 0 -3px 10px rgba(32, 16, 10, 0.38),
+    inset 0 0 28px rgba(42, 22, 14, 0.24),
+    0 22px 48px -22px rgba(46, 26, 16, 0.45),
+    0 6px 16px -8px rgba(46, 26, 16, 0.28);
+}
+
+.leather-desk-seam {
+  border-color: rgba(250, 233, 206, 0.42);
+  box-shadow: inset 0 1px 0 rgba(36, 18, 10, 0.26);
+}
+
+.leather-corner-tab {
+  background: linear-gradient(145deg, #6b4836 0%, #4b3124 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 196, 0.22), 0 2px 6px rgba(24, 12, 8, 0.35);
+}
+
+.folio-corner-metal {
+  background: linear-gradient(135deg, #f6e7c4 0%, #d4b172 45%, #8f6c36 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 240, 0.72), 0 1px 4px rgba(24, 14, 8, 0.42);
+}
+
+html[data-theme="sakura"] .diary-desk-mat {
+  background-color: #7d4e5f;
+  background-image:
+    radial-gradient(ellipse at 22% 14%, rgba(255, 226, 236, 0.22) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 84%, rgba(42, 16, 28, 0.36) 0%, transparent 56%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E"),
+    linear-gradient(155deg, rgba(162, 106, 128, 0.42) 0%, rgba(102, 60, 76, 0.5) 55%, rgba(68, 38, 50, 0.68) 100%);
+  border-color: #54313f !important;
+}
+
+html[data-theme="sakura"] .leather-corner-tab {
+  background: linear-gradient(145deg, #693f4f 0%, #462834 100%);
+}
+
+html[data-theme="matcha"] .diary-desk-mat {
+  background-color: #4b5d4c;
+  background-image:
+    radial-gradient(ellipse at 22% 14%, rgba(232, 244, 226, 0.18) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 84%, rgba(18, 26, 19, 0.38) 0%, transparent 56%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E"),
+    linear-gradient(155deg, rgba(98, 118, 96, 0.4) 0%, rgba(58, 74, 59, 0.5) 55%, rgba(36, 48, 38, 0.7) 100%);
+  border-color: #324033 !important;
+}
+
+html[data-theme="matcha"] .leather-corner-tab {
+  background: linear-gradient(145deg, #3f4f40 0%, #2a362b 100%);
+}
+
+html[data-theme="honey"] .diary-desk-mat {
+  background-color: #7c5837;
+  border-color: #543a22 !important;
+}
+
+html[data-theme="lavender"] .diary-desk-mat {
+  background-color: #4b526d;
+  background-image:
+    radial-gradient(ellipse at 22% 14%, rgba(226, 232, 255, 0.2) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 84%, rgba(18, 22, 38, 0.38) 0%, transparent 56%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E"),
+    linear-gradient(155deg, rgba(102, 112, 146, 0.42) 0%, rgba(62, 68, 92, 0.52) 55%, rgba(38, 42, 60, 0.72) 100%);
+  border-color: #33384d !important;
+}
+
+html[data-theme="lavender"] .leather-corner-tab {
+  background: linear-gradient(145deg, #3e455c 0%, #292e40 100%);
+}
+
+html[data-theme="cat"] .diary-desk-mat {
+  background-color: #202022;
+  background-image:
+    radial-gradient(ellipse at 22% 14%, rgba(255, 255, 255, 0.08) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 84%, rgba(0, 0, 0, 0.55) 0%, transparent 58%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.2'/%3E%3C/svg%3E"),
+    linear-gradient(155deg, rgba(56, 56, 60, 0.42) 0%, rgba(26, 26, 29, 0.55) 55%, rgba(14, 14, 16, 0.8) 100%);
+  border: 1.5px solid #0e0e10 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -4px 12px rgba(0, 0, 0, 0.55),
+    0 24px 52px -20px rgba(0, 0, 0, 0.52);
+}
+
+html[data-theme="cat"] .leather-desk-seam {
+  border-color: rgba(245, 243, 238, 0.36);
+}
+
+html[data-theme="cat"] .leather-corner-tab {
+  background: linear-gradient(145deg, #2d2d30 0%, #161618 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="cat"] .folio-corner-metal {
+  background: linear-gradient(135deg, #fafafa 0%, #cfcfc9 48%, #7d7d78 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .diary-desk-mat {
+  filter: brightness(0.76) saturate(0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 224, 0.12),
+    inset 0 -4px 12px rgba(0, 0, 0, 0.6),
+    0 26px 56px -22px rgba(0, 0, 0, 0.78);
+}
+
+html.dark[data-theme="cat"] .diary-desk-mat {
+  filter: none;
+  border-color: #36363a !important;
+}
+
+.diary-center-valley {
+  background: linear-gradient(
+    90deg,
+    rgba(62, 38, 54, 0) 0%,
+    rgba(88, 58, 76, 0.045) 20%,
+    rgba(72, 46, 62, 0.14) 41%,
+    rgba(42, 24, 36, 0.28) 49.5%,
+    rgba(30, 16, 26, 0.34) 50%,
+    rgba(42, 24, 36, 0.26) 50.5%,
+    rgba(72, 46, 62, 0.14) 59%,
+    rgba(88, 58, 76, 0.045) 80%,
+    rgba(62, 38, 54, 0) 100%
+  );
+}
+
+/* Curved physical book-page surface contour so resting spreads do not look flat */
+.diary-page-arch-left {
+  background: linear-gradient(
+    90deg,
+    rgba(76, 52, 68, 0.08) 0%,
+    rgba(255, 255, 255, 0.06) 5%,
+    rgba(255, 253, 250, 0.16) 28%,
+    rgba(255, 255, 255, 0.0) 60%,
+    rgba(82, 54, 72, 0.04) 84%,
+    rgba(52, 30, 44, 0.14) 100%
+  );
+}
+
+.diary-page-arch-right {
+  background: linear-gradient(
+    270deg,
+    rgba(76, 52, 68, 0.08) 0%,
+    rgba(255, 255, 255, 0.06) 5%,
+    rgba(255, 253, 250, 0.18) 28%,
+    rgba(255, 255, 255, 0.0) 60%,
+    rgba(82, 54, 72, 0.04) 84%,
+    rgba(52, 30, 44, 0.14) 100%
+  );
+}
+
+/* Fine tactile cotton stationery fiber grain for bending/turning paper strips */
+.paper-cotton-grain {
+  background-image:
+    radial-gradient(rgba(116, 88, 106, 0.055) 0.65px, transparent 0.65px),
+    radial-gradient(rgba(255, 255, 255, 0.55) 0.55px, transparent 0.55px),
+    repeating-linear-gradient(
+      0deg,
+      rgba(128, 102, 118, 0.018) 0px,
+      rgba(128, 102, 118, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  background-size: 9px 9px, 13px 13px, 100% 4px;
+  background-position: 0 0, 4px 5px, 0 0;
+}
+
+/* Layered page block fore-edges peeking along left and right sides of the open spread */
+.diary-page-stack-left {
+  background: repeating-linear-gradient(
+    90deg,
+    #e4d7cf 0px,
+    #e4d7cf 1px,
+    #fdfaf7 1px,
+    #fdfaf7 2.8px
+  );
+  box-shadow:
+    inset -2px 0 4px rgba(56, 34, 48, 0.16),
+    -3px 2px 6px rgba(42, 22, 36, 0.16);
+}
+
+.diary-page-stack-right {
+  background: repeating-linear-gradient(
+    270deg,
+    #e4d7cf 0px,
+    #e4d7cf 1px,
+    #fdfaf7 1px,
+    #fdfaf7 2.8px
+  );
+  box-shadow:
+    inset 2px 0 4px rgba(56, 34, 48, 0.16),
+    3px 2px 6px rgba(42, 22, 36, 0.16);
+}
+
+@keyframes bookCoverSwingOpen {
+  0% {
+    opacity: 0.45;
+    transform: perspective(2200px) rotateY(-28deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(2200px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes bookCoverCloseIn {
+  0% {
+    opacity: 0.5;
+    transform: perspective(2200px) rotateY(22deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(2200px) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-book-open {
+  transform-origin: center center;
+  animation: bookCoverSwingOpen 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-book-close {
+  transform-origin: left center;
+  animation: bookCoverCloseIn 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Balanced folio proportions so spread content fits cleanly inside the physical book. */
+.book-fixed-frame {
+  width: min(100%, clamp(720px, 70vw, 940px));
+  height: clamp(540px, 76dvh, 660px);
+}
+
+.book-page-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(169, 138, 158, 0.42) transparent;
+}
+
+.book-page-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.book-page-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.book-page-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(169, 138, 158, 0.38);
+  border-radius: 9999px;
+}
+
+.book-page-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(145, 110, 133, 0.58);
+}
+
+.open-book-frame {
+  width: min(100%, clamp(720px, 70vw, 940px));
+  height: clamp(540px, 76dvh, 660px);
+}
+
+.open-book-content {
+  overflow: hidden;
+}
+
+.diary-leather-texture {
+  background-image:
+    radial-gradient(ellipse at 18% 18%, rgba(255, 242, 224, 0.22), transparent 44%),
+    radial-gradient(ellipse at 84% 78%, rgba(24, 12, 10, 0.3), transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(17deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(107deg, rgba(28, 12, 22, 0.05) 0 1px, transparent 1px 4px);
+}
+
+/* Floating paper navigation bar over desk backdrop */
+.workspace-sidebar {
+  background: linear-gradient(180deg, rgba(255, 253, 250, 0.96) 0%, rgba(252, 248, 250, 0.94) 100%);
+  box-shadow:
+    0 22px 54px -20px rgba(48, 36, 56, 0.3),
+    0 6px 18px -10px rgba(48, 36, 56, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition:
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workspace-sidebar[data-expanded="true"] {
+  box-shadow:
+    0 32px 76px -22px rgba(40, 30, 52, 0.38),
+    0 12px 28px -12px rgba(40, 30, 52, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.workspace-focus-scrim {
+  background: rgba(244, 240, 247, 0.38);
+  backdrop-filter: blur(7px) saturate(0.95);
+  -webkit-backdrop-filter: blur(7px) saturate(0.95);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms ease, visibility 240ms ease;
+}
+
+.workspace-focus-scrim[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (max-width: 1023px) {
+  .workspace-content {
+    padding-left: 84px;
+    padding-right: 12px;
+  }
+
+  .open-book-frame,
+  .book-fixed-frame {
+    width: min(100%, calc(100vw - 102px));
+    height: min(82dvh, 620px);
+    min-height: 460px;
+  }
+
+  .open-book-content {
+    inset: 12px;
+  }
+}
+
+@media (max-width: 639px) {
+  .workspace-content {
+    padding-left: 76px;
+    padding-right: 10px;
+  }
+
+  .open-book-frame,
+  .book-fixed-frame {
+    width: 100%;
+    height: min(78dvh, 580px);
+    min-height: 440px;
+  }
+}
+
+/* Tactile book settings drawer */
+.floating-3d-sidebar {
+  box-shadow: -24px 0 64px -28px rgba(45, 36, 48, 0.3);
+}
+
+.drawer-panel {
+  transform: translateX(105%);
+  opacity: 0.92;
+  visibility: hidden;
+  transition:
+    transform 460ms cubic-bezier(0.22, 1.25, 0.36, 1),
+    opacity 220ms ease,
+    visibility 460ms;
+  will-change: transform;
+}
+
+.drawer-panel[data-open="true"] {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 220ms;
+}
+
+.drawer-backdrop[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-liquid-active="true"],
+  [data-liquid-active="true"] * {
+    cursor: auto !important;
+  }
+
+  .animate-page-in,
+  .animate-flip-forward,
+  .animate-flip-backward,
+  .paper-diorama-breath,
+  .paper-cloud-drift,
+  .paper-snow,
+  .paper-drizzle,
+  .paper-petal,
+  .paper-leaf,
+  .paper-sun-mote,
+  .paper-frost,
+  .paper-sun-ray {
+    animation: none !important;
+  }
+
+  .drawer-panel,
+  .drawer-backdrop,
+  .workspace-sidebar,
+  .workspace-focus-scrim {
+    transition: none !important;
+  }
+}
+
+/* Soft page turn reveal */
+@keyframes pageTurnIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes flipForward {
+  0% {
+    opacity: 0.68;
+    filter: brightness(0.95);
+    transform: perspective(1800px) translateX(6px) rotateY(-1.8deg) scale(0.996);
+  }
+  58% {
+    opacity: 0.98;
+    filter: brightness(1.01);
+    transform: perspective(1800px) translateX(-1px) rotateY(0.35deg) scale(1.001);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: perspective(1800px) translateX(0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes flipBackward {
+  0% {
+    opacity: 0.68;
+    filter: brightness(0.95);
+    transform: perspective(1800px) translateX(-6px) rotateY(1.8deg) scale(0.996);
+  }
+  58% {
+    opacity: 0.98;
+    filter: brightness(1.01);
+    transform: perspective(1800px) translateX(1px) rotateY(-0.35deg) scale(1.001);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: perspective(1800px) translateX(0) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-page-in {
+  animation: pageTurnIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-flip-forward {
+  transform-origin: left center;
+  animation: flipForward 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-flip-backward {
+  transform-origin: right center;
+  animation: flipBackward 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes rippleExpand {
+  0% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+.liquid-ripple {
+  animation: rippleExpand 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.planner-disclosure-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+}
+
+.planner-disclosure-content[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.planner-disclosure-content > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.book-page-face {
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planner-disclosure-content {
+    transition: none !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "opsz" 36;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide horizontal scrollbars neatly on date strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Handcrafted 3D paper-cut dynamic weather & ambient motion */
+@keyframes paperDioramaBreath {
+  0%, 100% {
+    transform: scale(1.015) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes paperCloudDrift {
+  0% {
+    transform: translate3d(-12%, 0, 0);
+  }
+  50% {
+    transform: translate3d(14%, -3px, 0);
+  }
+  100% {
+    transform: translate3d(-12%, 0, 0);
+  }
+}
+
+@keyframes paperSnowFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10%, 0) scale(0.8);
+  }
+  12% {
+    opacity: 0.92;
+  }
+  85% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(26px, 520%, 0) scale(1.05);
+  }
+}
+
+@keyframes paperDrizzleFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -25%, 0) rotate(14deg);
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.52;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-44px, 600%, 0) rotate(14deg);
+  }
+}
+
+@keyframes paperPetalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12px, -15%, 0) rotate(0deg) scale(0.85);
+  }
+  14% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(28px, 240%, 0) rotate(130deg) scale(1.05);
+  }
+  88% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-18px, 520%, 0) rotate(260deg) scale(0.8);
+  }
+}
+
+@keyframes paperLeafDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12%, 0) rotate(-25deg);
+  }
+  14% {
+    opacity: 0.88;
+  }
+  55% {
+    transform: translate3d(34px, 250%, 0) rotate(115deg);
+  }
+  86% {
+    opacity: 0.68;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-12px, 520%, 0) rotate(240deg);
+  }
+}
+
+@keyframes paperSunMote {
+  0%, 100% {
+    opacity: 0.16;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translate3d(8px, -18px, 0) scale(1.25);
+  }
+}
+
+@keyframes paperFrostTwinkle {
+  0%, 100% {
+    opacity: 0.1;
+    transform: scale(0.55) rotate(0deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.2) rotate(45deg);
+  }
+}
+
+@keyframes paperSunRaySweep {
+  0%, 100% {
+    opacity: 0.14;
+    transform: translate3d(-6%, 0, 0) rotate(-18deg);
+  }
+  50% {
+    opacity: 0.34;
+    transform: translate3d(6%, 0, 0) rotate(-14deg);
+  }
+}
+
+.paper-diorama-breath {
+  animation: paperDioramaBreath 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.paper-cloud-drift {
+  animation: paperCloudDrift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.paper-snow {
+  animation-name: paperSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.paper-drizzle {
+  animation-name: paperDrizzleFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.paper-petal {
+  animation-name: paperPetalDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.paper-leaf {
+  animation-name: paperLeafDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.paper-sun-mote {
+  animation-name: paperSunMote;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.paper-frost {
+  animation-name: paperFrostTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.paper-sun-ray {
+  animation: paperSunRaySweep 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.paper-grain-overlay {
+  background-image: radial-gradient(rgba(82, 64, 72, 0.08) 0.6px, transparent 0.6px);
+  background-size: 6px 6px;
+}
+
+@keyframes authCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes authFloatSoft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.auth-card-enter {
+  animation: authCardEnter 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.auth-float-soft {
+  animation: authFloatSoft 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card-enter,
+  .auth-float-soft {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+   Cute Cartoon Bunny Stationery System (compact, delicate borders & motifs)
+   ============================================================================ */
+
+/* Tiny soft-lined cartoon bunny peeking head SVG (for inputs, textareas, corners) */
+.bunny-input {
+  position: relative;
+  border: 1px solid #ead6e1;
+  border-radius: 8px;
+  background-color: #fffcfd;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C8A2B4' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 9.5C8 4.8 9.2 2.8 10.3 3.2c1 .3 1.2 3.2 1 5.6'/%3E%3Cpath d='M15 9.5c1-4.7-.2-6.7-1.3-6.3-1 .3-1.2 3.2-1 5.6'/%3E%3Cellipse cx='12' cy='14.2' rx='5.8' ry='4.6' fill='%23FFF5F9'/%3E%3Ccircle cx='9.9' cy='13.8' r='.7' fill='%239E7287' stroke='none'/%3E%3Ccircle cx='14.1' cy='13.8' r='.7' fill='%239E7287' stroke='none'/%3E%3Ccircle cx='8.4' cy='15.3' r='1' fill='%23F7CBD8' stroke='none' opacity='.85'/%3E%3Ccircle cx='15.6' cy='15.3' r='1' fill='%23F7CBD8' stroke='none' opacity='.85'/%3E%3Cpath d='M11.3 15.1q.7.7 1.4 0' stroke='%23C68AA3' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 5px center;
+  background-size: 11px 11px;
+  padding-right: 19px !important;
+  box-shadow: 0 1px 0 rgba(212, 184, 200, 0.22);
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.bunny-input:hover {
+  border-color: #d8b5c7;
+  background-color: #ffffff;
+}
+
+.bunny-input:focus {
+  outline: none;
+  border-color: #d17c9a;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(248, 224, 235, 0.85);
+}
+
+.bunny-textarea {
+  border: 1px dashed #e6cedb;
+  border-radius: 9px;
+  background-color: #fffafd;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23D2AFC0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 9.5C8 4.8 9.2 2.8 10.3 3.2c1 .3 1.2 3.2 1 5.6'/%3E%3Cpath d='M15 9.5c1-4.7-.2-6.7-1.3-6.3-1 .3-1.2 3.2-1 5.6'/%3E%3Cellipse cx='12' cy='14.2' rx='5.8' ry='4.6' fill='%23FFF5F9'/%3E%3Ccircle cx='9.9' cy='13.8' r='.7' fill='%23A97F94' stroke='none'/%3E%3Ccircle cx='14.1' cy='13.8' r='.7' fill='%23A97F94' stroke='none'/%3E%3Ccircle cx='8.4' cy='15.3' r='1' fill='%23F7CBD8' stroke='none' opacity='.85'/%3E%3Ccircle cx='15.6' cy='15.3' r='1' fill='%23F7CBD8' stroke='none' opacity='.85'/%3E%3Cpath d='M11.3 15.1q.7.7 1.4 0' stroke='%23CA91AA' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px bottom 4px;
+  background-size: 13px 13px;
+  padding-right: 22px !important;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.bunny-textarea:hover {
+  border-color: #d6b2c5;
+}
+
+.bunny-textarea:focus {
+  outline: none;
+  border-style: solid;
+  border-color: #d17c9a;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(248, 224, 235, 0.85);
+}
+
+/* Cute compact title input with dainty bunny-dotted underline */
+.bunny-title-input {
+  border-bottom: 1.5px dashed #ebd5e1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23D2AFC0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 9.5C8 4.8 9.2 2.8 10.3 3.2c1 .3 1.2 3.2 1 5.6'/%3E%3Cpath d='M15 9.5c1-4.7-.2-6.7-1.3-6.3-1 .3-1.2 3.2-1 5.6'/%3E%3Cellipse cx='12' cy='14.2' rx='5.8' ry='4.6' fill='%23FFF6FA'/%3E%3Ccircle cx='9.9' cy='13.8' r='.7' fill='%23A97F94' stroke='none'/%3E%3Ccircle cx='14.1' cy='13.8' r='.7' fill='%23A97F94' stroke='none'/%3E%3Cpath d='M11.3 15.1q.7.7 1.4 0' stroke='%23CA91AA' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 2px center;
+  background-size: 13px 13px;
+  padding-right: 18px;
+}
+
+.bunny-title-input:focus {
+  border-bottom-style: solid;
+  border-bottom-color: #d17c9a;
+  outline: none;
+}
+
+/* Primary cute button with tiny peeking twin bunny ears on top corner */
+.bunny-btn {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 9px;
+  box-shadow: 0 1px 0 rgba(45, 24, 38, 0.14);
+  transition: transform 140ms ease, opacity 140ms ease, box-shadow 140ms ease;
+}
+
+.bunny-btn::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 5px;
+  width: 10px;
+  height: 6px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cellipse cx='3.4' cy='4' rx='1.8' ry='3.1' transform='rotate(-10 3.4 4)' fill='%23FFFFFF' stroke='%23E3C2D2' stroke-width='0.9'/%3E%3Cellipse cx='3.4' cy='4.2' rx='.75' ry='1.7' transform='rotate(-10 3.4 4.2)' fill='%23F7CBD8'/%3E%3Cellipse cx='8.6' cy='4' rx='1.8' ry='3.1' transform='rotate(10 8.6 4)' fill='%23FFFFFF' stroke='%23E3C2D2' stroke-width='0.9'/%3E%3Cellipse cx='8.6' cy='4.2' rx='.75' ry='1.7' transform='rotate(10 8.6 4.2)' fill='%23F7CBD8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+  transition: transform 180ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.bunny-btn:hover::before {
+  transform: translateY(-1px) scale(1.06);
+}
+
+.bunny-btn:hover {
+  opacity: 0.94;
+  transform: translateY(-0.5px);
+}
+
+.bunny-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Cute dainty chip button with tiny active twin bunny ears */
+.bunny-chip {
+  position: relative;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 9999px;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease, color 140ms ease;
+}
+
+.bunny-chip:hover {
+  border-color: #dab8c9;
+  transform: translateY(-0.5px);
+}
+
+.bunny-chip:active {
+  transform: scale(0.96);
+}
+
+.bunny-chip[data-active="true"]::before,
+.bunny-chip[aria-pressed="true"]::before {
+  content: '';
+  position: absolute;
+  top: -4.5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 6px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' viewBox='0 0 12 7'%3E%3Cellipse cx='3.4' cy='4' rx='1.7' ry='3' transform='rotate(-10 3.4 4)' fill='%23FFFFFF' stroke='%23DFB9CB' stroke-width='0.9'/%3E%3Cellipse cx='3.4' cy='4.2' rx='.7' ry='1.6' transform='rotate(-10 3.4 4.2)' fill='%23F7CBD8'/%3E%3Cellipse cx='8.6' cy='4' rx='1.7' ry='3' transform='rotate(10 8.6 4)' fill='%23FFFFFF' stroke='%23DFB9CB' stroke-width='0.9'/%3E%3Cellipse cx='8.6' cy='4.2' rx='.7' ry='1.6' transform='rotate(10 8.6 4.2)' fill='%23F7CBD8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+}
+
+/* Slim stitched pastel segmented bar */
+.bunny-segment {
+  border: 1px dashed #e6cfdc;
+  border-radius: 9px;
+  background-color: #fcf6f9;
+  padding: 2px;
+}
+
+/* Compact cute accordion box with soft dashed bunny border */
+.bunny-disclosure-box {
+  border: 1px dashed #e6cfdc;
+  border-radius: 10px;
+  background-color: rgba(255, 250, 252, 0.85);
+}
+
+/* Subtle stitched bunny-border corner accents for cards/docks */
+.bunny-dock {
+  border: 1px dashed #d8c2b0;
+  box-shadow: 0 6px 18px -10px rgba(72, 46, 36, 0.22), inset 0 0 0 1px rgba(255, 252, 245, 0.9);
+}
+
+/* ============================================================================
+   Vintage Bunny Sticker-Sheet Stationery Accents
+   Inspired by warm cream parchment, muted sage green, dusty blush & cocoa ink
+   ============================================================================ */
+
+/* Washi tape strips (zero external images, crisp layered gradients) */
+.washi-tape-gingham {
+  background-color: #f6e7e3;
+  background-image:
+    linear-gradient(90deg, rgba(206, 134, 130, 0.42) 50%, transparent 50%),
+    linear-gradient(rgba(206, 134, 130, 0.42) 50%, transparent 50%);
+  background-size: 8px 8px;
+  border-left: 1px dotted rgba(255, 255, 255, 0.85);
+  border-right: 1px dotted rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 2px rgba(78, 52, 42, 0.14);
+  opacity: 0.92;
+}
+
+.washi-tape-sage {
+  background-color: #a9b294;
+  background-image:
+    radial-gradient(rgba(255, 252, 244, 0.72) 1.2px, transparent 1.3px);
+  background-size: 7px 7px;
+  border-left: 1px dotted rgba(255, 255, 255, 0.75);
+  border-right: 1px dotted rgba(255, 255, 255, 0.75);
+  box-shadow: 0 1px 2px rgba(68, 76, 56, 0.16);
+  opacity: 0.9;
+}
+
+.washi-tape-sage-plaid {
+  background-color: #dce0ce;
+  background-image:
+    linear-gradient(90deg, rgba(138, 150, 114, 0.42) 50%, transparent 50%),
+    linear-gradient(rgba(138, 150, 114, 0.42) 50%, transparent 50%);
+  background-size: 8px 8px;
+  border-left: 1px dotted rgba(255, 255, 255, 0.8);
+  border-right: 1px dotted rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 2px rgba(68, 76, 56, 0.14);
+  opacity: 0.9;
+}
+
+.washi-tape-blush {
+  background-color: #e2aba8;
+  background-image:
+    radial-gradient(rgba(255, 250, 246, 0.78) 1.25px, transparent 1.35px);
+  background-size: 7px 7px;
+  border-left: 1px dotted rgba(255, 255, 255, 0.8);
+  border-right: 1px dotted rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 2px rgba(96, 52, 50, 0.14);
+  opacity: 0.9;
+}
+
+/* Warm parchment stitched memo cards */
+.memo-stitched-cream {
+  background-color: #fbf5ea;
+  border: 1px solid #e6d7c0;
+  box-shadow: inset 0 0 0 3px #fbf5ea, inset 0 0 0 4px rgba(154, 128, 102, 0.42), 0 3px 10px -6px rgba(78, 52, 42, 0.18);
+  border-radius: 14px;
+}
+
+.memo-stitched-sage {
+  background-color: #eef0e6;
+  border: 1px solid #cfd6be;
+  box-shadow: inset 0 0 0 3px #eef0e6, inset 0 0 0 4px rgba(128, 138, 104, 0.42), 0 3px 10px -6px rgba(64, 72, 52, 0.16);
+  border-radius: 14px;
+}
+
+.memo-stitched-blush {
+  background-color: #faecea;
+  border: 1px solid #eccbc7;
+  box-shadow: inset 0 0 0 3px #faecea, inset 0 0 0 4px rgba(196, 136, 132, 0.36), 0 3px 10px -6px rgba(96, 52, 50, 0.15);
+  border-radius: 14px;
+}
+
+/* Soft squared graph-paper sticky note (for Quick Note & memo inputs) */
+.memo-grid-paper {
+  background-color: #fcf8ef;
+  background-image:
+    linear-gradient(to right, rgba(188, 170, 146, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(188, 170, 146, 0.18) 1px, transparent 1px);
+  background-size: 12px 12px;
+  border: 1px dashed #d7c3a8;
+  border-radius: 10px;
+}
+
+.memo-grid-paper:focus {
+  outline: none;
+  border-style: solid;
+  border-color: #c98682;
+  background-color: #fffdf8;
+  box-shadow: 0 0 0 2px rgba(235, 198, 194, 0.55);
+}
+
+/* Stitched circular medallion frame matching the sticker sheet wreath */
+.bunny-medallion-frame {
+  border-radius: 9999px;
+  background-color: #f9f3e8;
+  border: 1px solid #ced5bd;
+  box-shadow: inset 0 0 0 3px #f9f3e8, inset 0 0 0 4px rgba(142, 152, 118, 0.65), 0 4px 12px -6px rgba(72, 56, 42, 0.22);
+}
+
+/* Swallowtail stitched pennant flag tags for tiny section headings */
+.memo-pennant-sage,
+.memo-pennant-blush {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 8px 1px 5px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 50%, 100% 100%, 0 100%);
+  border-radius: 3px 0 0 3px;
+}
+
+.memo-pennant-sage {
+  background-color: #b7bfa4;
+  color: #2f3526;
+  box-shadow: inset 0 0 0 1px rgba(255, 252, 244, 0.45);
+}
+
+.memo-pennant-blush {
+  background-color: #e7c0bc;
+  color: #4f2f2d;
+  box-shadow: inset 0 0 0 1px rgba(255, 250, 246, 0.5);
+}
+
+/* Soft cottagecore kraft border divider with a tiny centered heart */
+.bunny-divider-heart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bunny-divider-heart::before,
+.bunny-divider-heart::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed #dfceb8;
+}
+
+/* Soft paper scalloped ribbon edge */
+.memo-scallop-top {
+  background-image: radial-gradient(circle at 8px 0, transparent 5px, #f7dfdc 5.5px);
+  background-size: 16px 8px;
+  background-repeat: repeat-x;
+}
+
+/* ============================================================================
+   Theme Palettes (Bunny Journal default) & Cozy Dark Mode
+   ============================================================================ */
+
+:root,
+html[data-theme="bunny"] {
+  --app-canvas: #faf4ea;
+  --app-paper: #fffdf8;
+  --app-ink: #3d2e25;
+  --app-ink-muted: #766253;
+  --app-border: #dfceb8;
+  --app-accent: #b97874;
+  --app-soft: #f6e8e5;
+}
+
+html[data-theme="sakura"] {
+  --app-canvas: #faf5f7;
+  --app-paper: #ffffff;
+  --app-ink: #2d2430;
+  --app-ink-muted: #5e564e;
+  --app-border: #e5dae2;
+  --app-accent: #c94c74;
+  --app-soft: #faebf0;
+}
+
+html[data-theme="matcha"] {
+  --app-canvas: #f3f6f2;
+  --app-paper: #ffffff;
+  --app-ink: #263129;
+  --app-ink-muted: #58665c;
+  --app-border: #d7e1d8;
+  --app-accent: #3e7b61;
+  --app-soft: #ebf3ef;
+}
+
+html[data-theme="honey"] {
+  --app-canvas: #faf5ed;
+  --app-paper: #fffdf9;
+  --app-ink: #36291c;
+  --app-ink-muted: #6f5d48;
+  --app-border: #e4d4be;
+  --app-accent: #b36a22;
+  --app-soft: #fbf1e6;
+}
+
+html[data-theme="lavender"] {
+  --app-canvas: #f4f5fa;
+  --app-paper: #ffffff;
+  --app-ink: #25293a;
+  --app-ink-muted: #595f75;
+  --app-border: #d8dceb;
+  --app-accent: #466aa8;
+  --app-soft: #edf2fa;
+}
+
+html {
+  background-color: var(--app-canvas);
+  color: var(--app-ink);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+html.dark {
+  color-scheme: dark;
+  --app-canvas: #1a1617;
+  --app-paper: #241f20;
+  --app-ink: #f3e9df;
+  --app-ink-muted: #baa99b;
+  --app-border: #433938;
+}
+
+html.dark[data-theme="sakura"] {
+  --app-canvas: #1b1518;
+  --app-paper: #261e22;
+  --app-border: #473640;
+}
+
+html.dark[data-theme="matcha"] {
+  --app-canvas: #141916;
+  --app-paper: #1d2420;
+  --app-border: #334038;
+}
+
+html.dark[data-theme="honey"] {
+  --app-canvas: #1b1612;
+  --app-paper: #261f19;
+  --app-border: #45382c;
+}
+
+html.dark[data-theme="lavender"] {
+  --app-canvas: #141720;
+  --app-paper: #1d212e;
+  --app-border: #333a4e;
+}
+
+/* Cozy dark-mode stationery surfaces */
+html.dark .paper-dotgrid {
+  background-color: var(--app-paper);
+  background-image: radial-gradient(rgba(218, 196, 178, 0.16) 1px, transparent 1px);
+}
+
+html.dark .paper-ruled {
+  background-color: var(--app-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(218, 196, 178, 0.14) 31px,
+    rgba(218, 196, 178, 0.14) 32px
+  );
+}
+
+html.dark .book-page-face {
+  background-color: var(--app-paper);
+  color: var(--app-ink);
+}
+
+html.dark .book-shadow {
+  box-shadow:
+    0 24px 60px -22px rgba(0, 0, 0, 0.6),
+    0 8px 20px -10px rgba(0, 0, 0, 0.45),
+    0 0 0 1px var(--app-border);
+}
+
+html.dark .book-shadow-reader {
+  box-shadow:
+    -6px 0 0 -1px #201a1b,
+    -7px 0 0 0 rgba(88, 74, 70, 0.7),
+    6px 0 0 -1px #201a1b,
+    7px 0 0 0 rgba(88, 74, 70, 0.7),
+    0 28px 66px -22px rgba(0, 0, 0, 0.65),
+    0 0 0 1px var(--app-border);
+}
+
+html.dark .diary-page-stack-left,
+html.dark .diary-page-stack-right {
+  opacity: 0.45;
+  filter: brightness(0.42);
+}
+
+html.dark .workspace-sidebar {
+  background: linear-gradient(180deg, rgba(38, 33, 34, 0.96) 0%, rgba(30, 26, 27, 0.95) 100%);
+  border-color: var(--app-border);
+  box-shadow:
+    0 22px 54px -20px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 245, 236, 0.06);
+}
+
+html.dark .workspace-focus-scrim {
+  background: rgba(14, 10, 12, 0.55);
+}
+
+html.dark .memo-stitched-cream {
+  background-color: #292321;
+  border-color: #4a3f38;
+  box-shadow: inset 0 0 0 3px #292321, inset 0 0 0 4px rgba(196, 174, 148, 0.28), 0 6px 20px -8px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .memo-stitched-sage {
+  background-color: #21261f;
+  border-color: #3f483b;
+  box-shadow: inset 0 0 0 3px #21261f, inset 0 0 0 4px rgba(164, 178, 144, 0.28), 0 6px 20px -8px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .memo-stitched-blush {
+  background-color: #2b2121;
+  border-color: #4d3a3a;
+  box-shadow: inset 0 0 0 3px #2b2121, inset 0 0 0 4px rgba(214, 158, 154, 0.28), 0 6px 20px -8px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .memo-grid-paper {
+  background-color: #201c1a;
+  background-image:
+    linear-gradient(to right, rgba(212, 188, 162, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 188, 162, 0.08) 1px, transparent 1px);
+  border-color: #54463c;
+  color: var(--app-ink);
+}
+
+html.dark .memo-grid-paper:focus {
+  background-color: #26201d;
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 2px rgba(217, 155, 149, 0.22);
+}
+
+html.dark .bunny-input {
+  background-color: #201c1d;
+  border-color: #4d403f;
+  color: var(--app-ink);
+  box-shadow: none;
+}
+
+html.dark .bunny-input:hover {
+  background-color: #262022;
+  border-color: #6b5856;
+}
+
+html.dark .bunny-input:focus {
+  background-color: #282224;
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 2px rgba(217, 155, 149, 0.24);
+}
+
+html.dark .bunny-textarea {
+  background-color: #201c1d;
+  border-color: #4d403f;
+  color: var(--app-ink);
+}
+
+html.dark .bunny-textarea:focus {
+  background-color: #282224;
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 2px rgba(217, 155, 149, 0.24);
+}
+
+html.dark .bunny-title-input {
+  border-bottom-color: #544644;
+  color: var(--app-ink);
+}
+
+html.dark .bunny-segment {
+  background-color: #1c1819;
+  border-color: #463a39;
+}
+
+html.dark .bunny-disclosure-box {
+  background-color: #221d1e;
+  border-color: #4a3d3c;
+}
+
+html.dark .bunny-dock {
+  background-color: rgba(36, 30, 31, 0.94);
+  border-color: #514240;
+  color: var(--app-ink);
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(255, 245, 236, 0.06);
+}
+
+html.dark .bunny-chip {
+  color: var(--app-ink);
+}
+
+html.dark .bunny-medallion-frame {
+  background-color: #f3eadc;
+  border-color: #8c9678;
+  box-shadow: inset 0 0 0 3px #f3eadc, inset 0 0 0 4px rgba(130, 142, 108, 0.55), 0 6px 18px -8px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .washi-tape-gingham,
+html.dark .washi-tape-sage,
+html.dark .washi-tape-sage-plaid,
+html.dark .washi-tape-blush {
+  opacity: 0.82;
+  filter: brightness(0.9);
+}
+
+html.dark .memo-pennant-sage {
+  background-color: #586349;
+  color: #eef2e6;
+}
+
+html.dark .memo-pennant-blush {
+  background-color: #704946;
+  color: #faeae8;
+}
+
+/* Keep white-background watercolor bunny illustrations cute & legible on dark pages */
+html.dark .bunny-sticker-dark-safe {
+  background-color: #f5ede0;
+  border-radius: 12px;
+  padding: 2px;
+}
+
+html.dark .bunny-sticker-dark-safe img {
+  mix-blend-mode: multiply;
+}
+
+/* =====================================================================
+ * Black & White Cat Theme — Monochrome Coquette Bow & Sparkle Planner
+ * Inspired by crisp daily-planner hairline frames, black satin bows,
+ * tiny four-point sparkles, gingham tape & B&W cat stickers.
+ * ===================================================================== */
+html[data-theme="cat"] {
+  --app-canvas: #f3f2ef;
+  --app-paper: #fdfdfc;
+  --app-paper-edge: #f5f4f1;
+  --app-ink: #1a1a1a;
+  --app-ink-muted: #5a5a58;
+  --app-border: #2c2c2c;
+  --app-hairline: #d4d2cd;
+  --app-accent: #1f1f1f;
+  --app-soft: #efefef;
+}
+
+html[data-theme="cat"] .paper-dotgrid {
+  background-color: #fdfdfc;
+  background-image: radial-gradient(circle, rgba(32, 32, 32, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+html[data-theme="cat"] .paper-ruled {
+  background-color: #fdfdfc;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(32, 32, 32, 0.16) 31px,
+    rgba(32, 32, 32, 0.16) 32px
+  );
+}
+
+html[data-theme="cat"] .book-page-face {
+  background-color: #fdfdfc;
+  border: 1px solid #2c2c2c;
+  box-shadow: inset 0 0 0 3px #fdfdfc, inset 0 0 0 4px rgba(40, 40, 40, 0.14);
+}
+
+html[data-theme="cat"] .diary-page-stack-left,
+html[data-theme="cat"] .diary-page-stack-right {
+  background: linear-gradient(90deg, #e5e4e0 0%, #f7f6f3 50%, #e5e4e0 100%);
+  border-color: #2c2c2c;
+}
+
+html[data-theme="cat"] .workspace-sidebar {
+  background: rgba(253, 253, 252, 0.96);
+  border-color: #2b2b2b;
+  box-shadow: 0 18px 42px -22px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="cat"] .memo-stitched-cream,
+html[data-theme="cat"] .memo-stitched-sage,
+html[data-theme="cat"] .memo-stitched-blush {
+  background-color: #fbfbfa;
+  border: 1px solid #2b2b2b;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 3px #fbfbfa, inset 0 0 0 4px rgba(34, 34, 34, 0.2), 0 8px 20px -14px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="cat"] .memo-grid-paper {
+  background-color: #ffffff;
+  border: 1px solid #2c2c2c;
+  border-radius: 10px;
+  background-image:
+    linear-gradient(rgba(32, 32, 32, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(32, 32, 32, 0.08) 1px, transparent 1px);
+  background-size: 12px 12px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="cat"] .memo-grid-paper:focus {
+  outline: none;
+  border-color: #000000;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="cat"] .bunny-input,
+html[data-theme="cat"] .bunny-textarea {
+  background-color: #ffffff;
+  border: 1px solid #303030;
+  color: #181818;
+  border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="cat"] .bunny-input:hover {
+  border-color: #000000;
+}
+
+html[data-theme="cat"] .bunny-input:focus,
+html[data-theme="cat"] .bunny-textarea:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="cat"] .bunny-title-input {
+  border-bottom: 1.5px solid #242424;
+  color: #141414;
+}
+
+html[data-theme="cat"] .bunny-segment {
+  background-color: #efefed;
+  border: 1px solid #2f2f2f;
+}
+
+html[data-theme="cat"] .bunny-disclosure-box {
+  background-color: #fafafa;
+  border: 1px dashed #3a3a3a;
+}
+
+html[data-theme="cat"] .bunny-chip {
+  border-color: #363636;
+  border-radius: 9999px;
+}
+
+html[data-theme="cat"] .bunny-chip[data-active="true"] {
+  background-color: #1f1f1f !important;
+  border-color: #1f1f1f !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="cat"] .bunny-btn {
+  border: 1px solid #141414;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme="cat"] .bunny-dock {
+  background-color: rgba(253, 253, 252, 0.96);
+  border: 1px solid #2a2a2a;
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="cat"] .bunny-medallion-frame {
+  background-color: #ffffff;
+  border: 1.5px solid #1e1e1e;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 2.5px #ffffff, inset 0 0 0 3.5px #2e2e2e, 0 4px 12px -4px rgba(0, 0, 0, 0.25);
+}
+
+/* Monochrome gingham / pinstripe washi tape tabs */
+html[data-theme="cat"] .washi-tape-gingham,
+html[data-theme="cat"] .washi-tape-blush {
+  background-color: rgba(255, 255, 255, 0.92);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(24, 24, 24, 0.18) 0 3px, transparent 3px 6px),
+    repeating-linear-gradient(-45deg, rgba(24, 24, 24, 0.14) 0 3px, transparent 3px 6px);
+  border: 1px solid rgba(30, 30, 30, 0.35);
+}
+
+html[data-theme="cat"] .washi-tape-sage,
+html[data-theme="cat"] .washi-tape-sage-plaid {
+  background-color: rgba(28, 28, 28, 0.92);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+  background-size: 6px 6px;
+  border: 1px solid #141414;
+}
+
+/* Sleek monochrome ribbon pennant flags */
+html[data-theme="cat"] .memo-pennant-blush {
+  background-color: #1f1f1f;
+  color: #ffffff;
+  border: 1px solid #1f1f1f;
+}
+
+html[data-theme="cat"] .memo-pennant-sage {
+  background-color: #ffffff;
+  color: #1f1f1f;
+  border: 1px solid #1f1f1f;
+}
+
+html[data-theme="cat"] .bunny-divider-heart::before,
+html[data-theme="cat"] .bunny-divider-heart::after {
+  border-color: rgba(32, 32, 32, 0.3);
+}
+
+/* Monochrome Cat + Dark Mode */
+html.dark[data-theme="cat"] {
+  --app-canvas: #111113;
+  --app-paper: #1c1c1e;
+  --app-paper-edge: #151517;
+  --app-ink: #f1f1ef;
+  --app-ink-muted: #b8b8b4;
+  --app-accent: #ecece8;
+  --app-soft: #2e2e30;
+}
+
+html.dark[data-theme="cat"] .paper-dotgrid {
+  background-color: #1c1c1e;
+  background-image: radial-gradient(circle, rgba(240, 240, 236, 0.16) 1px, transparent 1px);
+}
+
+html.dark[data-theme="cat"] .paper-ruled {
+  background-color: #1c1c1e;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(240, 240, 236, 0.11) 31px,
+    rgba(240, 240, 236, 0.11) 32px
+  );
+}
+
+html.dark[data-theme="cat"] .book-page-face {
+  background-color: #1c1c1e;
+  border: 1px solid #525256;
+  box-shadow: inset 0 0 0 3px #1c1c1e, inset 0 0 0 4px rgba(240, 240, 236, 0.12);
+}
+
+html.dark[data-theme="cat"] .workspace-sidebar {
+  background: rgba(24, 24, 26, 0.95);
+  border-color: #46464a;
+}
+
+html.dark[data-theme="cat"] .memo-stitched-cream,
+html.dark[data-theme="cat"] .memo-stitched-sage,
+html.dark[data-theme="cat"] .memo-stitched-blush {
+  background-color: #1e1e20;
+  border-color: #505054;
+  box-shadow: inset 0 0 0 3px #1e1e20, inset 0 0 0 4px rgba(240, 240, 236, 0.14), 0 8px 24px -14px rgba(0, 0, 0, 0.65);
+}
+
+html.dark[data-theme="cat"] .memo-grid-paper {
+  background-color: #222225;
+  border-color: #525256;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  color: #f1f1ef;
+}
+
+html.dark[data-theme="cat"] .bunny-input,
+html.dark[data-theme="cat"] .bunny-textarea {
+  background-color: #232326;
+  border-color: #525256;
+  color: #f1f1ef;
+}
+
+html.dark[data-theme="cat"] .bunny-title-input {
+  border-bottom-color: #6b6b70;
+  color: #f5f5f2;
+}
+
+html.dark[data-theme="cat"] .bunny-segment {
+  background-color: #2a2a2d;
+  border-color: #4e4e52;
+}
+
+html.dark[data-theme="cat"] .bunny-chip {
+  border-color: #4e4e52;
+}
+
+html.dark[data-theme="cat"] .bunny-chip[data-active="true"] {
+  background-color: #f1f1ef !important;
+  border-color: #f1f1ef !important;
+  color: #181818 !important;
+}
+
+html.dark[data-theme="cat"] .bunny-dock {
+  background-color: rgba(24, 24, 26, 0.96);
+  border-color: #525256;
+}
+
+html.dark[data-theme="cat"] .bunny-medallion-frame {
+  background-color: #ffffff;
+  border-color: #d8d8d4;
+  box-shadow: inset 0 0 0 2.5px #ffffff, inset 0 0 0 3.5px #38383a, 0 6px 18px -6px rgba(0, 0, 0, 0.65);
+}
+
+html.dark[data-theme="cat"] .memo-pennant-blush {
+  background-color: #f0f0ec;
+  color: #181818;
+  border-color: #f0f0ec;
+}
+
+html.dark[data-theme="cat"] .memo-pennant-sage {
+  background-color: #2a2a2d;
+  color: #f0f0ec;
+  border-color: #6a6a70;
+}
+
+html.dark[data-theme="cat"] .bunny-sticker-dark-safe {
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #d4d4d0;
+  padding: 2px;
+}
+
+html.dark[data-theme="cat"] .bunny-divider-heart::before,
+html.dark[data-theme="cat"] .bunny-divider-heart::after {
+  border-color: rgba(240, 240, 236, 0.25);
+}
+
+/* Monochrome Cat desk backdrop sparkle dot pattern */
+.cat-desk-backdrop {
+  background-color: #f2f1ee;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(28, 28, 28, 0.06) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 75% 65%, rgba(28, 28, 28, 0.05) 0 1px, transparent 1.5px),
+    linear-gradient(rgba(28, 28, 28, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 28, 28, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px, 84px 84px, 28px 28px, 28px 28px;
+}
+
+html.dark .cat-desk-backdrop {
+  background-color: #101012;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 75% 65%, rgba(255, 255, 255, 0.04) 0 1px, transparent 1.5px),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px, 84px 84px, 28px 28px, 28px 28px;
+}
+
+/* Coquette satin bow mini mark for cat borders */
+.cat-bow-svg {
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
+}
+
+/* =====================================================================
+ * Extra Catty Border System (inspired by weekly_planner_23add6f4.jpg)
+ * Scalloped polka-dot trim, warm taupe sticky notes, chalkboard dashed
+ * cards, and crisp ink outlines with dark-mode halo for black cats.
+ * ===================================================================== */
+.catty-scallop-trim {
+  height: 22px;
+  background-color: #161617;
+  background-image:
+    radial-gradient(circle at 12px 13px, #f6f4ef 2px, transparent 2.4px),
+    radial-gradient(circle at 36px 9px, #f6f4ef 1.7px, transparent 2.1px);
+  background-size: 48px 22px;
+  mask-image: radial-gradient(circle 16px at 24px 0px, transparent 13px, #000 13.5px);
+  -webkit-mask-image: radial-gradient(circle 16px at 24px 0px, transparent 13px, #000 13.5px);
+  mask-size: 48px 22px;
+  -webkit-mask-size: 48px 22px;
+  mask-repeat: repeat-x;
+  -webkit-mask-repeat: repeat-x;
+}
+
+html.dark .catty-scallop-trim {
+  background-color: #f0eee9;
+  background-image:
+    radial-gradient(circle at 12px 13px, #141416 2px, transparent 2.4px),
+    radial-gradient(circle at 36px 9px, #141416 1.7px, transparent 2.1px);
+}
+
+.catty-chalkboard-card {
+  background-color: #141415;
+  color: #f7f5f0;
+  border-radius: 16px;
+  border: 2px solid #141415;
+  box-shadow:
+    inset 0 0 0 3px #141415,
+    inset 0 0 0 4.5px rgba(255, 255, 255, 0.72),
+    0 8px 18px -12px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .catty-chalkboard-card {
+  background-color: #0e0e10;
+  border-color: #4a4a4e;
+  box-shadow:
+    inset 0 0 0 3px #0e0e10,
+    inset 0 0 0 4.5px rgba(245, 243, 238, 0.55),
+    0 10px 22px -14px rgba(0, 0, 0, 0.8);
+}
+
+.catty-taupe-note {
+  background-color: #e6dfd5;
+  border: 1px solid #cbc1b3;
+  border-radius: 14px;
+  box-shadow: 0 6px 14px -10px rgba(34, 28, 22, 0.3);
+}
+
+html.dark .catty-taupe-note {
+  background-color: #2c2927;
+  border-color: #544e48;
+  color: #f2ede6;
+}
+
+/* Transparent black-cat border stickers — crisp outline on light, gentle cream halo on dark! */
+.catty-perch-img {
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
+}
+
+html.dark .catty-perch-img {
+  filter:
+    drop-shadow(1px 0 0 #f4f1eb)
+    drop-shadow(-1px 0 0 #f4f1eb)
+    drop-shadow(0 1px 0 #f4f1eb)
+    drop-shadow(0 -1px 0 #f4f1eb)
+    drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+
+/* Extra-cattie card border with crisp double ink line & paw corners */
+html[data-theme="cat"] .catty-card-border {
+  background-color: #faf9f6;
+  border: 1.5px solid #222222;
+  border-radius: 16px;
+  box-shadow: 0 3px 0 rgba(20, 20, 20, 0.08);
+}
+
+html.dark[data-theme="cat"] .catty-card-border {
+  background-color: #202022;
+  border: 1.5px solid #606064;
+  box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.55);
+}
+
+/* Make cat theme borders even punchier & unmistakably catty */
+html[data-theme="cat"] .memo-stitched-cream,
+html[data-theme="cat"] .memo-stitched-sage,
+html[data-theme="cat"] .memo-stitched-blush {
+  border: 1.5px solid #1f1f1f;
+  border-radius: 18px;
+  background-color: #f8f6f2;
+  box-shadow:
+    inset 0 0 0 3px #f8f6f2,
+    inset 0 0 0 4px rgba(26, 26, 26, 0.22),
+    0 4px 0 rgba(20, 20, 20, 0.07),
+    0 12px 24px -16px rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="cat"] .book-page-face {
+  background-color: #faf8f4;
+  border: 1.5px solid #1e1e1e;
+  box-shadow:
+    inset 0 0 0 4px #faf8f4,
+    inset 0 0 0 5px rgba(24, 24, 24, 0.16);
+}
+
+html[data-theme="cat"] .bunny-input,
+html[data-theme="cat"] .bunny-textarea {
+  border: 1.5px solid #262626;
+  background-color: #ffffff;
+  box-shadow: 0 2px 0 rgba(20, 20, 20, 0.1);
+}
+
+html[data-theme="cat"] .bunny-chip {
+  border-width: 1.5px;
+  border-color: #2c2c2c;
+}
+
+html[data-theme="cat"] .bunny-btn {
+  border: 1.5px solid #141414;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="cat"] .memo-grid-paper {
+  border: 1.5px solid #222222;
+  background-color: #fbfaf7;
+  box-shadow: 0 3px 0 rgba(20, 20, 20, 0.09);
+}
+
+/* Subtle paw prints scattered on the Cat theme desk backdrop */
+.cat-desk-backdrop {
+  background-color: #f3f1ec;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(22, 22, 22, 0.07) 0 1.3px, transparent 1.7px),
+    radial-gradient(circle at 82% 72%, rgba(22, 22, 22, 0.06) 0 1.3px, transparent 1.7px),
+    linear-gradient(rgba(22, 22, 22, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 22, 22, 0.025) 1px, transparent 1px);
+  background-size: 72px 72px, 96px 96px, 26px 26px, 26px 26px;
+}
+
+html.dark .cat-desk-backdrop {
+  background-color: #121214;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.06) 0 1.3px, transparent 1.7px),
+    radial-gradient(circle at 82% 72%, rgba(255, 255, 255, 0.05) 0 1.3px, transparent 1.7px),
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 72px 72px, 96px 96px, 26px 26px, 26px 26px;
+}
+
+/* =====================================================================
+ * Cloud Puppy — Blue Theme (`data-theme="blue"`)
+ * Inspired by Life_planning_pages_download...6cda15a0.jpg:
+ * Sky-blue pill headers (#dce8fa), navy ink (#243352), slate hairline
+ * frames, denim leather desk pad, clouds, hearts & doodle puppies.
+ * ===================================================================== */
+html[data-theme="blue"] {
+  --app-canvas: #eef3fa;
+  --app-paper: #ffffff;
+  --app-paper-edge: #e9eff8;
+  --app-ink: #243352;
+  --app-ink-muted: #586985;
+  --app-border: #8e9eb5;
+  --app-hairline: #cdd8e8;
+  --app-accent: #2d4872;
+  --app-soft: #dce8fa;
+}
+
+html[data-theme="blue"] .diary-desk-mat {
+  background-color: #365078;
+  background-image:
+    radial-gradient(ellipse at 22% 14%, rgba(220, 236, 255, 0.24) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 84%, rgba(16, 28, 48, 0.42) 0%, transparent 56%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E"),
+    linear-gradient(155deg, rgba(96, 128, 174, 0.42) 0%, rgba(44, 68, 104, 0.55) 55%, rgba(28, 44, 70, 0.78) 100%);
+  border-color: #223552 !important;
+}
+
+html[data-theme="blue"] .leather-desk-seam {
+  border-color: rgba(220, 234, 255, 0.46);
+}
+
+html[data-theme="blue"] .leather-corner-tab {
+  background: linear-gradient(145deg, #2d4466 0%, #1d2d45 100%);
+}
+
+html[data-theme="blue"] .folio-corner-metal {
+  background: linear-gradient(135deg, #f4f8ff 0%, #c6d6ee 48%, #7388a8 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 4px rgba(16, 28, 48, 0.46);
+}
+
+html[data-theme="blue"] .paper-dotgrid {
+  background-color: #fcfdff;
+  background-image: radial-gradient(circle, rgba(92, 124, 174, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+html[data-theme="blue"] .paper-ruled {
+  background-color: #fcfdff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(116, 142, 180, 0.22) 31px,
+    rgba(116, 142, 180, 0.22) 32px
+  );
+}
+
+html[data-theme="blue"] .book-page-face {
+  background-color: #fcfdff;
+  border: 1.5px solid #8a9cb4;
+  box-shadow: inset 0 0 0 4px #fcfdff, inset 0 0 0 5px rgba(220, 232, 250, 0.95);
+}
+
+html[data-theme="blue"] .diary-page-stack-left,
+html[data-theme="blue"] .diary-page-stack-right {
+  background: linear-gradient(90deg, #dde6f4 0%, #f7faff 50%, #dde6f4 100%);
+  border-color: #8a9cb4;
+}
+
+html[data-theme="blue"] .workspace-sidebar {
+  background: rgba(252, 253, 255, 0.96);
+  border-color: #c2d2e8;
+}
+
+html[data-theme="blue"] .memo-stitched-cream,
+html[data-theme="blue"] .memo-stitched-sage,
+html[data-theme="blue"] .memo-stitched-blush {
+  background-color: #ffffff;
+  border: 1.5px solid #8a9cb4;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 3px #ffffff,
+    inset 0 0 0 4px #dce8fa,
+    0 6px 16px -12px rgba(36, 51, 82, 0.2);
+}
+
+html[data-theme="blue"] .memo-grid-paper {
+  background-color: #ffffff;
+  border: 1.5px solid #8a9cb4;
+  border-radius: 10px;
+  background-image:
+    linear-gradient(rgba(94, 130, 181, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 130, 181, 0.1) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+html[data-theme="blue"] .bunny-input,
+html[data-theme="blue"] .bunny-textarea {
+  background-color: #ffffff;
+  border: 1.5px solid #8e9eb5;
+  color: #243352;
+  border-radius: 9999px;
+}
+
+html[data-theme="blue"] .bunny-textarea {
+  border-radius: 12px;
+}
+
+html[data-theme="blue"] .bunny-input:focus,
+html[data-theme="blue"] .bunny-textarea:focus {
+  border-color: #2d4872;
+  box-shadow: 0 0 0 2px rgba(142, 174, 224, 0.35);
+}
+
+html[data-theme="blue"] .bunny-title-input {
+  border-bottom: 1.5px solid #8e9eb5;
+  color: #243352;
+}
+
+html[data-theme="blue"] .bunny-segment {
+  background-color: #e6eef9;
+  border: 1px solid #b6c8e2;
+}
+
+html[data-theme="blue"] .bunny-disclosure-box {
+  background-color: #f6f9fe;
+  border: 1.5px dashed #a4b8d6;
+}
+
+html[data-theme="blue"] .bunny-chip {
+  border-color: #b4c7e2;
+  border-radius: 9999px;
+}
+
+html[data-theme="blue"] .bunny-chip[data-active="true"] {
+  background-color: #dce8fa !important;
+  border-color: #5e82b5 !important;
+  color: #243352 !important;
+}
+
+html[data-theme="blue"] .bunny-btn {
+  border: 1px solid #243352;
+  border-radius: 9999px;
+  box-shadow: 0 2px 0 rgba(36, 51, 82, 0.16);
+}
+
+html[data-theme="blue"] .bunny-medallion-frame {
+  background-color: #f4f8ff;
+  border: 1.5px solid #5e82b5;
+  box-shadow: inset 0 0 0 2.5px #ffffff, inset 0 0 0 3.5px #dce8fa, 0 4px 12px -4px rgba(36, 51, 82, 0.2);
+}
+
+html[data-theme="blue"] .washi-tape-gingham,
+html[data-theme="blue"] .washi-tape-blush {
+  background-color: rgba(216, 230, 250, 0.9);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(66, 98, 146, 0.18) 0 3px, transparent 3px 6px),
+    repeating-linear-gradient(-45deg, rgba(66, 98, 146, 0.14) 0 3px, transparent 3px 6px);
+  border: 1px solid rgba(94, 130, 181, 0.35);
+}
+
+html[data-theme="blue"] .washi-tape-sage,
+html[data-theme="blue"] .washi-tape-sage-plaid {
+  background-color: rgba(164, 190, 226, 0.85);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.65) 1px, transparent 1px);
+  background-size: 6px 6px;
+  border: 1px solid rgba(74, 108, 158, 0.38);
+}
+
+html[data-theme="blue"] .memo-pennant-blush,
+html[data-theme="blue"] .memo-pennant-sage {
+  background-color: #dce8fa;
+  color: #243352;
+  border: 1px solid #b4c8e6;
+  border-radius: 9999px;
+  padding: 2px 10px;
+}
+
+html[data-theme="blue"] .bunny-divider-heart::before,
+html[data-theme="blue"] .bunny-divider-heart::after {
+  border-color: rgba(94, 130, 181, 0.35);
+}
+
+.blue-card-frame {
+  background-color: #ffffff;
+  border: 1.5px solid #8a9cb4;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px -8px rgba(36, 51, 82, 0.22);
+}
+
+.blue-pill-header {
+  background-color: #dce8fa;
+  color: #243352;
+  border-radius: 9999px;
+}
+
+html.dark .blue-card-frame {
+  background-color: #1c2434;
+  border-color: #4f6488;
+}
+
+html.dark .blue-pill-header {
+  background-color: #2a3a58;
+  color: #e6effc;
+}
+
+.blue-desk-backdrop {
+  background-color: #eff4fb;
+  background-image:
+    radial-gradient(circle at 16% 18%, rgba(164, 194, 236, 0.32) 0 4px, transparent 5px),
+    radial-gradient(circle at 82% 24%, rgba(186, 210, 244, 0.28) 0 3.5px, transparent 4.5px),
+    radial-gradient(circle at 30% 78%, rgba(164, 194, 236, 0.24) 0 3px, transparent 4px),
+    radial-gradient(circle at 74% 80%, rgba(142, 174, 224, 0.2) 0 4px, transparent 5px);
+  background-size: 220px 220px;
+}
+
+html.dark .blue-desk-backdrop {
+  background-color: #121824;
+  background-image:
+    radial-gradient(circle at 16% 18%, rgba(130, 168, 228, 0.12) 0 4px, transparent 5px),
+    radial-gradient(circle at 82% 24%, rgba(130, 168, 228, 0.08) 0 3.5px, transparent 4.5px);
+  background-size: 220px 220px;
+}
+
+/* Blue dark mode */
+html.dark[data-theme="blue"] {
+  --app-canvas: #121824;
+  --app-paper: #1b2333;
+  --app-paper-edge: #151c2a;
+  --app-ink: #eaf1fc;
+  --app-ink-muted: #9eb0cc;
+  --app-border: #4a5e80;
+  --app-accent: #9dbdf0;
+  --app-soft: #24334e;
+}
+
+html.dark[data-theme="blue"] .paper-dotgrid {
+  background-color: #1b2333;
+  background-image: radial-gradient(circle, rgba(164, 192, 236, 0.18) 1px, transparent 1px);
+}
+
+html.dark[data-theme="blue"] .paper-ruled {
+  background-color: #1b2333;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(164, 192, 236, 0.12) 31px,
+    rgba(164, 192, 236, 0.12) 32px
+  );
+}
+
+html.dark[data-theme="blue"] .book-page-face {
+  background-color: #1b2333;
+  border-color: #4a5e80;
+  box-shadow: inset 0 0 0 4px #1b2333, inset 0 0 0 5px rgba(157, 189, 240, 0.14);
+}
+
+html.dark[data-theme="blue"] .memo-stitched-cream,
+html.dark[data-theme="blue"] .memo-stitched-sage,
+html.dark[data-theme="blue"] .memo-stitched-blush {
+  background-color: #1c2434;
+  border-color: #4f6488;
+  box-shadow: inset 0 0 0 3px #1c2434, inset 0 0 0 4px rgba(157, 189, 240, 0.16);
+}
+
+html.dark[data-theme="blue"] .bunny-input,
+html.dark[data-theme="blue"] .bunny-textarea,
+html.dark[data-theme="blue"] .memo-grid-paper {
+  background-color: #202a3d;
+  border-color: #4f6488;
+  color: #eaf1fc;
+}
+
+html.dark[data-theme="blue"] .bunny-chip[data-active="true"] {
+  background-color: #9dbdf0 !important;
+  border-color: #9dbdf0 !important;
+  color: #142033 !important;
+}
+
+html.dark[data-theme="blue"] .memo-pennant-blush,
+html.dark[data-theme="blue"] .memo-pennant-sage {
+  background-color: #2a3a58;
+  border-color: #546e98;
+  color: #e6effc;
+}
+
+/* =====================================================================
+ * Garden Bunny — Green Theme (`data-theme="green"`)
+ * Inspired by _________________58531a05.jpg:
+ * Warm cream paper (#fcf9f2), olive-moss pill headers (#4e6b33),
+ * tangerine-orange accents (#ea6a20), crisp olive-charcoal borders,
+ * green gingham washi tape, cottages, orange daisies & cute bunnies.
+ * ===================================================================== */
+html[data-theme="green"] {
+  --app-canvas: #f7f4eb;
+  --app-paper: #fcfaf3;
+  --app-paper-edge: #f0ecdf;
+  --app-ink: #2d3824;
+  --app-ink-muted: #5d6952;
+  --app-border: #3f4d34;
+  --app-hairline: #cdd6c0;
+  --app-accent: #4e6b33;
+  --app-soft: #ebf0e1;
+}
+
+html[data-theme="green"] .diary-desk-mat {
+  background-color: #425632;
+  background-image:
+    radial-gradient(ellipse at 22% 14%, rgba(242, 236, 206, 0.2) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 84%, rgba(22, 30, 14, 0.44) 0%, transparent 56%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E"),
+    linear-gradient(155deg, rgba(92, 118, 66, 0.42) 0%, rgba(56, 74, 42, 0.56) 55%, rgba(34, 46, 24, 0.78) 100%);
+  border-color: #2c3b20 !important;
+}
+
+html[data-theme="green"] .leather-desk-seam {
+  border-color: rgba(248, 224, 180, 0.45);
+}
+
+html[data-theme="green"] .leather-corner-tab {
+  background: linear-gradient(145deg, #354728 0%, #24301b 100%);
+}
+
+html[data-theme="green"] .paper-dotgrid {
+  background-color: #fcfaf3;
+  background-image: radial-gradient(circle, rgba(78, 107, 51, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+html[data-theme="green"] .paper-ruled {
+  background-color: #fcfaf3;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(78, 107, 51, 0.18) 31px,
+    rgba(78, 107, 51, 0.18) 32px
+  );
+}
+
+html[data-theme="green"] .book-page-face {
+  background-color: #fcfaf3;
+  border: 1.5px solid #3f4d34;
+  box-shadow: inset 0 0 0 4px #fcfaf3, inset 0 0 0 5px rgba(78, 107, 51, 0.16);
+}
+
+html[data-theme="green"] .diary-page-stack-left,
+html[data-theme="green"] .diary-page-stack-right {
+  background: linear-gradient(90deg, #e5e2d3 0%, #faf8f0 50%, #e5e2d3 100%);
+  border-color: #3f4d34;
+}
+
+html[data-theme="green"] .workspace-sidebar {
+  background: rgba(252, 250, 243, 0.96);
+  border-color: #b7c3a8;
+}
+
+html[data-theme="green"] .memo-stitched-cream,
+html[data-theme="green"] .memo-stitched-sage,
+html[data-theme="green"] .memo-stitched-blush {
+  background-color: #fcfaf3;
+  border: 1.5px solid #3f4d34;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 0 3px #fcfaf3,
+    inset 0 0 0 4px rgba(78, 107, 51, 0.18),
+    0 3px 0 rgba(63, 77, 52, 0.08);
+}
+
+html[data-theme="green"] .memo-grid-paper {
+  background-color: #fcfaf3;
+  border: 1.5px solid #3f4d34;
+  border-radius: 12px;
+  background-image: radial-gradient(circle, rgba(78, 107, 51, 0.18) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+html[data-theme="green"] .bunny-input,
+html[data-theme="green"] .bunny-textarea {
+  background-color: #ffffff;
+  border: 1.5px solid #3f4d34;
+  color: #2d3824;
+  box-shadow: 0 1px 0 rgba(63, 77, 52, 0.1);
+}
+
+html[data-theme="green"] .bunny-input:focus,
+html[data-theme="green"] .bunny-textarea:focus {
+  border-color: #ea6a20;
+  box-shadow: 0 0 0 2px rgba(234, 106, 32, 0.22);
+}
+
+html[data-theme="green"] .bunny-title-input {
+  border-bottom: 1.5px solid #4e6b33;
+  color: #ea6a20;
+}
+
+html[data-theme="green"] .bunny-segment {
+  background-color: #ebf0e1;
+  border: 1px solid #8fa27b;
+}
+
+html[data-theme="green"] .bunny-disclosure-box {
+  background-color: #f8f5ec;
+  border: 1.5px dashed #7f9468;
+}
+
+html[data-theme="green"] .bunny-chip {
+  border-color: #7f9468;
+}
+
+html[data-theme="green"] .bunny-chip[data-active="true"] {
+  background-color: #4e6b33 !important;
+  border-color: #3f5829 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="green"] .bunny-btn {
+  border: 1.5px solid #2d3824;
+  box-shadow: 0 2px 0 rgba(45, 56, 36, 0.2);
+}
+
+html[data-theme="green"] .bunny-medallion-frame {
+  background-color: #fcfaf3;
+  border: 1.5px solid #4e6b33;
+  box-shadow: inset 0 0 0 2.5px #ffffff, inset 0 0 0 3.5px #ea6a20, 0 4px 12px -4px rgba(45, 56, 36, 0.22);
+}
+
+html[data-theme="green"] .washi-tape-gingham,
+html[data-theme="green"] .washi-tape-sage-plaid {
+  background-color: rgba(244, 240, 224, 0.94);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(78, 107, 51, 0.34) 0 4px, transparent 4px 8px),
+    repeating-linear-gradient(90deg, rgba(78, 107, 51, 0.28) 0 4px, transparent 4px 8px);
+  border: 1px solid rgba(78, 107, 51, 0.32);
+}
+
+html[data-theme="green"] .washi-tape-blush,
+html[data-theme="green"] .washi-tape-sage {
+  background-color: rgba(234, 106, 32, 0.85);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+  background-size: 6px 6px;
+  border: 1px solid rgba(182, 74, 16, 0.45);
+}
+
+html[data-theme="green"] .memo-pennant-sage {
+  background-color: #4e6b33;
+  color: #ffffff;
+  border: 1px solid #3c5426;
+  border-radius: 9999px;
+  padding: 2px 10px;
+}
+
+html[data-theme="green"] .memo-pennant-blush {
+  background-color: #ea6a20;
+  color: #ffffff;
+  border: 1px solid #c95614;
+  border-radius: 9999px;
+  padding: 2px 10px;
+}
+
+html[data-theme="green"] .bunny-divider-heart::before,
+html[data-theme="green"] .bunny-divider-heart::after {
+  border-color: rgba(78, 107, 51, 0.36);
+}
+
+.green-card-frame {
+  background-color: #fcfaf3;
+  border: 1.5px solid #3f4d34;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 rgba(63, 77, 52, 0.08);
+}
+
+.green-pill-header {
+  background-color: #4e6b33;
+  color: #ffffff;
+  border-radius: 9999px;
+}
+
+.green-pill-orange {
+  background-color: #ea6a20;
+  color: #ffffff;
+  border-radius: 9999px;
+}
+
+html.dark .green-card-frame {
+  background-color: #1f2818;
+  border-color: #5e7448;
+}
+
+html.dark .green-pill-header {
+  background-color: #658a42;
+  color: #f8f6ee;
+}
+
+.green-desk-backdrop {
+  background-color: #f6f3e8;
+  background-image:
+    radial-gradient(circle at 20% 24%, rgba(234, 106, 32, 0.1) 0 2.5px, transparent 3.2px),
+    radial-gradient(circle at 80% 70%, rgba(78, 107, 51, 0.1) 0 2.5px, transparent 3.2px),
+    radial-gradient(rgba(78, 107, 51, 0.06) 1px, transparent 1px);
+  background-size: 160px 160px, 180px 180px, 24px 24px;
+}
+
+html.dark .green-desk-backdrop {
+  background-color: #141a11;
+  background-image:
+    radial-gradient(circle at 20% 24%, rgba(234, 106, 32, 0.08) 0 2px, transparent 3px),
+    radial-gradient(rgba(156, 192, 114, 0.06) 1px, transparent 1px);
+  background-size: 160px 160px, 24px 24px;
+}
+
+/* Orange bottom accent stripe for Garden Bunny theme */
+.green-bottom-trim {
+  height: 10px;
+  background-color: #ea6a20;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 248, 232, 0.35) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+/* Green dark mode */
+html.dark[data-theme="green"] {
+  --app-canvas: #141a11;
+  --app-paper: #1e2618;
+  --app-paper-edge: #171e13;
+  --app-ink: #f1efe5;
+  --app-ink-muted: #b0bc9e;
+  --app-border: #556b42;
+  --app-accent: #9cc072;
+  --app-soft: #26331c;
+}
+
+html.dark[data-theme="green"] .paper-dotgrid {
+  background-color: #1e2618;
+  background-image: radial-gradient(circle, rgba(164, 200, 120, 0.16) 1px, transparent 1px);
+}
+
+html.dark[data-theme="green"] .paper-ruled {
+  background-color: #1e2618;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(164, 200, 120, 0.11) 31px,
+    rgba(164, 200, 120, 0.11) 32px
+  );
+}
+
+html.dark[data-theme="green"] .book-page-face {
+  background-color: #1e2618;
+  border-color: #556b42;
+  box-shadow: inset 0 0 0 4px #1e2618, inset 0 0 0 5px rgba(156, 192, 114, 0.14);
+}
+
+html.dark[data-theme="green"] .memo-stitched-cream,
+html.dark[data-theme="green"] .memo-stitched-sage,
+html.dark[data-theme="green"] .memo-stitched-blush {
+  background-color: #1f2818;
+  border-color: #5e7448;
+  box-shadow: inset 0 0 0 3px #1f2818, inset 0 0 0 4px rgba(156, 192, 114, 0.16);
+}
+
+html.dark[data-theme="green"] .bunny-input,
+html.dark[data-theme="green"] .bunny-textarea,
+html.dark[data-theme="green"] .memo-grid-paper {
+  background-color: #242f1c;
+  border-color: #5e7448;
+  color: #f1efe5;
+}
+
+html.dark[data-theme="green"] .bunny-title-input {
+  border-bottom-color: #82a35c;
+  color: #ff9c5c;
+}
+
+html.dark[data-theme="green"] .bunny-chip[data-active="true"] {
+  background-color: #9cc072 !important;
+  border-color: #9cc072 !important;
+  color: #1a2412 !important;
+}
+
+/* Soft cream halo on dark mode for outline doodle stickers (blue puppies & green bunnies) */
+html.dark .theme-doodle-img {
+  filter:
+    drop-shadow(1px 0 0 rgba(248, 250, 255, 0.9))
+    drop-shadow(-1px 0 0 rgba(248, 250, 255, 0.9))
+    drop-shadow(0 1px 0 rgba(248, 250, 255, 0.9))
+    drop-shadow(0 -1px 0 rgba(248, 250, 255, 0.9))
+    drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+}
+
+.theme-doodle-img {
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(24, 34, 52, 0.12));
+}
+
+/* =====================================================================
+ * Cross-Theme Border & Dark Mode Harmonization Audit
+ * Ensures legacy warm/pink hairline utilities adapt cleanly inside
+ * Blue, Green, Cat, and Dark Mode without stray pink lines or dim text.
+ * ===================================================================== */
+html[data-theme="blue"] .book-page-face [class*="border-[#EFE7EE]"],
+html[data-theme="blue"] .book-page-face [class*="border-[#EAD5E1]"],
+html[data-theme="blue"] .book-page-face [class*="border-[#EBD6E2]"],
+html[data-theme="blue"] .book-page-face [class*="border-[#E5DAE2]"],
+html[data-theme="blue"] .workspace-sidebar [class*="border-[#EFE7EE]"],
+html[data-theme="blue"] .workspace-sidebar [class*="border-[#EAE0E7]"],
+html[data-theme="blue"] .workspace-sidebar [class*="border-[#E6DCE4]"] {
+  border-color: #c8d7eb !important;
+}
+
+html[data-theme="green"] .book-page-face [class*="border-[#EFE7EE]"],
+html[data-theme="green"] .book-page-face [class*="border-[#EAD5E1]"],
+html[data-theme="green"] .book-page-face [class*="border-[#EBD6E2]"],
+html[data-theme="green"] .book-page-face [class*="border-[#E5DAE2]"],
+html[data-theme="green"] .workspace-sidebar [class*="border-[#EFE7EE]"],
+html[data-theme="green"] .workspace-sidebar [class*="border-[#EAE0E7]"],
+html[data-theme="green"] .workspace-sidebar [class*="border-[#E6DCE4]"] {
+  border-color: #c7d1b9 !important;
+}
+
+html[data-theme="cat"] .book-page-face [class*="border-[#EFE7EE]"],
+html[data-theme="cat"] .book-page-face [class*="border-[#EAD5E1]"],
+html[data-theme="cat"] .book-page-face [class*="border-[#EBD6E2]"],
+html[data-theme="cat"] .book-page-face [class*="border-[#E5DAE2]"],
+html[data-theme="cat"] .workspace-sidebar [class*="border-[#EFE7EE]"],
+html[data-theme="cat"] .workspace-sidebar [class*="border-[#EAE0E7]"],
+html[data-theme="cat"] .workspace-sidebar [class*="border-[#E6DCE4]"] {
+  border-color: #d4d2cc !important;
+}
+
+/* Dark mode border harmonization across all themes */
+html.dark .book-page-face [class*="border-[#EFE7EE]"],
+html.dark .book-page-face [class*="border-[#EBD6E2]"],
+html.dark .book-page-face [class*="border-[#E5DAE2]"],
+html.dark .book-page-face [class*="border-[#EAD5E1]"],
+html.dark .book-page-face [class*="border-[#DFCEB8]"],
+html.dark .memo-stitched-cream [class*="border-[#EFE7EE]"],
+html.dark .memo-stitched-cream [class*="border-[#EBD6E2]"],
+html.dark .memo-stitched-cream [class*="border-[#E5DAE2]"],
+html.dark .workspace-sidebar [class*="border-[#EFE7EE]"],
+html.dark .workspace-sidebar [class*="border-[#EAE0E7]"],
+html.dark .workspace-sidebar [class*="border-[#E6DCE4]"],
+html.dark .workspace-sidebar [class*="border-[#E5DAE2]"],
+html.dark section[aria-label="Book cover, personal profile and settings"] [class*="border-[#EFE7EE]"],
+html.dark section[aria-label="Book cover, personal profile and settings"] [class*="border-[#EBD6E2]"],
+html.dark section[aria-label="Book cover, personal profile and settings"] [class*="border-[#E5DAE2]"],
+html.dark section[aria-label="Book cover, personal profile and settings"] [class*="border-[#ECE2EA]"] {
+  border-color: var(--app-border) !important;
+}
+
+/* Dark mode surface harmonization for white chips/cards inside book & settings */
+html.dark .book-page-face button.bg-white,
+html.dark .book-page-face div[class*="bg-white/95"],
+html.dark section[aria-label="Book cover, personal profile and settings"] button.bg-white,
+html.dark section[aria-label="Book cover, personal profile and settings"] a[class*="bg-[#FCF6F9]"] {
+  background-color: var(--app-paper-edge) !important;
+  color: var(--app-ink) !important;
+}
+
+html.dark section[aria-label="Book cover, personal profile and settings"] button.bg-white:hover,
+html.dark section[aria-label="Book cover, personal profile and settings"] a[class*="bg-[#FCF6F9]"]:hover {
+  background-color: var(--app-soft) !important;
+}
+
+/* Dark mode ink harmonization across all themes */
+html.dark .book-page-face [class*="text-[#2D2430]"],
+html.dark .workspace-sidebar [class*="text-[#2D2430]"],
+html.dark .memo-stitched-cream [class*="text-[#2D2430]"],
+html.dark .memo-stitched-sage [class*="text-[#2D2430]"],
+html.dark .memo-stitched-blush [class*="text-[#2D2430]"],
+html.dark .blue-card-frame [class*="text-[#2D2430]"],
+html.dark .green-card-frame [class*="text-[#2D2430]"],
+html.dark section[aria-label="Book cover, personal profile and settings"] [class*="text-[#2D2430]"] {
+  color: var(--app-ink) !important;
+}
+
+html.dark .book-page-face [class*="text-[#5A4B60]"],
+html.dark .book-page-face [class*="text-[#5E564E]"],
+html.dark .book-page-face [class*="text-[#6B5A68]"],
+html.dark .book-page-face [class*="text-[#6A5A68]"],
+html.dark .book-page-face [class*="text-[#8C7C92]"],
+html.dark .book-page-face [class*="text-[#8A7B90]"],
+html.dark .workspace-sidebar [class*="text-[#5E564E]"],
+html.dark .workspace-sidebar [class*="text-[#6B5F6E]"],
+html.dark .memo-stitched-cream [class*="text-[#5E564E]"],
+html.dark .memo-stitched-cream [class*="text-[#8A7B90]"],
+html.dark section[aria-label="Book cover, personal profile and settings"] [class*="text-[#5E564E]"],
+html.dark section[aria-label="Book cover, personal profile and settings"] [class*="text-[#5A4B60]"],
+html.dark section[aria-label="Book cover, personal profile and settings"] [class*="text-[#8A7B90]"],
+html.dark section[aria-label="Book cover, personal profile and settings"] [class*="text-[#7A6B7F]"] {
+  color: var(--app-ink-muted) !important;
+}
+
+/* Dark mode mobile switcher pill bar and workspace sidebar mode toggle */
+html.dark section[aria-label="Daily planner book spread"] > div.lg\:hidden {
+  background-color: var(--app-paper) !important;
+  border-color: var(--app-border) !important;
+}
+
+html.dark .workspace-sidebar [aria-label="Book spread mode"] {
+  background-color: var(--app-paper-edge) !important;
+  border-color: var(--app-border) !important;
+}
+
+html.dark .bunny-chip:not([data-active="true"]) {
+  background-color: var(--app-paper-edge);
+  border-color: var(--app-border);
+  color: var(--app-ink-muted);
+}
+
+html.dark .bunny-chip:not([data-active="true"]):hover {
+  color: var(--app-ink);
+  background-color: var(--app-soft);
+}
+
+@keyframes stickerSpringPop {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--sticker-rot, 0deg)) scale(0.15);
+    opacity: 0;
+  }
+  42% {
+    transform: translate(-50%, -50%) rotate(calc(var(--sticker-rot, 0deg) + 7deg)) scale(1.24);
+    opacity: 1;
+  }
+  68% {
+    transform: translate(-50%, -50%) rotate(calc(var(--sticker-rot, 0deg) - 4deg)) scale(0.90);
+  }
+  86% {
+    transform: translate(-50%, -50%) rotate(calc(var(--sticker-rot, 0deg) + 2deg)) scale(1.07);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--sticker-rot, 0deg)) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-sticker-spring {
+  animation: stickerSpringPop 560ms cubic-bezier(0.34, 1.58, 0.64, 1) both;
+}
+
+
