@@ -473,7 +473,7 @@ export function DailySpread({
               {/* LEFT READER PAGE: Date Masthead, Marginalia, Clean Agenda & Tasks */}
               <div
                 data-book-scroll="true"
-                className={`min-h-0 h-full book-page-scroll p-4 sm:p-5 ps-6 pe-6 book-page-face lg:pr-12 rounded-[14px] lg:rounded-r-none lg:rounded-l-[14px] flex-col justify-between gap-4 paper-dotgrid ${
+                className={`min-h-0 h-full book-page-scroll p-4 sm:p-5 pb-4 sm:pb-14 ps-6 pe-6 book-page-face lg:pr-12 rounded-[14px] lg:rounded-r-none lg:rounded-l-[14px] flex-col justify-between gap-4 paper-dotgrid ${
                   mobilePage === 'left' ? 'flex' : 'hidden lg:flex'
                 }`}
               >
@@ -699,7 +699,7 @@ export function DailySpread({
               {/* LEFT PAGE: Day-of-Year + Tasks / Daily Schedule */}
               <div
                 data-book-scroll="true"
-                className={`min-h-0 h-full book-page-scroll p-4 sm:p-5 ps-6 pe-6 book-page-face lg:pr-12 rounded-[14px] lg:rounded-r-none lg:rounded-l-[14px] flex-col justify-between gap-4 paper-dotgrid ${
+                className={`min-h-0 h-full book-page-scroll p-4 sm:p-5 pb-4 sm:pb-14 ps-6 pe-6 book-page-face lg:pr-12 rounded-[14px] lg:rounded-r-none lg:rounded-l-[14px] flex-col justify-between gap-4 paper-dotgrid ${
                   mobilePage === 'left' ? 'flex' : 'hidden lg:flex'
                 }`}
               >
