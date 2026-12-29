@@ -11,6 +11,8 @@ import { WeeklyView } from './components/WeeklyView';
 import { YearView } from './components/YearView';
 import { GoalsView } from './components/GoalsView';
 import { HabitsView } from './components/HabitsView';
+import { TemplatesView } from './components/TemplatesView';
+import { PageTemplate } from './lib/pageTemplates';
 import { RecentPagesView } from './components/RecentPagesView';
 import { BookSettingsView } from './components/BookSettingsView';
 import { UndoToast } from './components/UndoToast';
@@ -173,6 +175,44 @@ function PlannerAppContent() {
     setActiveView('today');
     void recordVisitedDate(dateKey);
     workspaceScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleApplyTemplate = async (dateKey: string, template: PageTemplate) => {
+    const existing = entries.find((entry) => entry.dateKey === dateKey);
+    const existingNote = existing ? existing.note.trimEnd() : '';
+    const nextNote = existing
+      ? existingNote
+        ? existingNote.includes(template.note)
+          ? existing.note
+          : `${existingNote}\n\n${template.note}`
+        : template.note
+      : template.note;
+    const existingTitle = existing ? existing.title.trim() : '';
+    const nextTitle =
+      existing && existingTitle && existingTitle !== 'Daily Notes' ? existing.title : template.title;
+
+    await upsertEntry(dateKey, {
+      title: nextTitle,
+      mood: template.mood,
+      weather: template.weather,
+      sticker: template.sticker,
+      note: nextNote,
+      gratitude: existing && existing.gratitude.trim() ? existing.gratitude : template.gratitude,
+    });
+
+    const existingTaskTexts = new Set(
+      tasks
+        .filter((task) => task.dateKey === dateKey)
+        .map((task) => task.text.trim().toLowerCase())
+    );
+    for (const task of template.tasks) {
+      const key = task.text.trim().toLowerCase();
+      if (existingTaskTexts.has(key)) continue;
+      await addTask(dateKey, task.text, task.timeSlot ?? '', task.priority);
+      existingTaskTexts.add(key);
+    }
+
+    void recordVisitedDate(dateKey);
   };
 
   if (!authReady) {
@@ -518,6 +558,18 @@ function PlannerAppContent() {
                 onAddHabit={(name, cat, target) => void addHabit(name, cat, target)}
                 onToggleHabitDate={(habit, dk) => void toggleHabitDate(habit, dk)}
                 onDeleteHabit={(id) => void deleteHabit(id)}
+              />
+            )}
+
+            {activeView === 'templates' && (
+              <TemplatesView
+                selectedDateKey={selectedDateKey}
+                entries={entries}
+                tasks={tasks}
+                accentColor={activeTheme.accent}
+                softColor={activeTheme.soft}
+                onApplyTemplate={handleApplyTemplate}
+                onOpenDate={handleOpenDate}
               />
             )}
 

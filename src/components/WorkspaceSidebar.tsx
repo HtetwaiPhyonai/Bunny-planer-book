@@ -7,6 +7,7 @@ import {
   CheckSquare,
   ChevronLeft,
   Headphones,
+  LayoutTemplate,
   Search,
   Settings2,
   Target,
@@ -50,6 +51,7 @@ const NAV_ITEMS: { id: PlannerView; label: string; icon: typeof BookOpen }[] = [
   { id: 'year', label: 'Year', icon: CalendarDays },
   { id: 'goals', label: 'Goals', icon: Target },
   { id: 'habits', label: 'Habits', icon: CheckSquare },
+  { id: 'templates', label: 'Templates', icon: LayoutTemplate },
 ];
 
 export function WorkspaceSidebar({
