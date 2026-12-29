@@ -46,6 +46,7 @@ export function RecentPagesView({
   const taskCountByDate = useMemo(() => {
     const map = new Map<string, { total: number; done: number }>();
     tasks.forEach((t) => {
+      if (t.kind === 'schedule') return;
       const curr = map.get(t.dateKey) || { total: 0, done: 0 };
       curr.total += 1;
       if (t.completed) curr.done += 1;
